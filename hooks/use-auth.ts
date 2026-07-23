@@ -43,20 +43,8 @@ export function useAuth() {
         throw new Error(result.error || "An error occurred during registration")
       }
 
-      // Connexion automatique après l'inscription
-      const signInResult = await signIn("credentials", {
-        email: data.email,
-        password: data.password,
-        redirect: false,
-      })
-
-      if (signInResult?.error) {
-        throw new Error("Unable to connect automatically")
-      }
-
-      // Redirection vers la page d'accueil
-      router.push("/")
-      router.refresh()
+      // Redirection vers la page de vérification de l'email
+      router.push(`/verify-email?email=${encodeURIComponent(data.email)}`)
       return result
     } catch (err) {
       setError(err instanceof Error ? err.message : "An error occurred")

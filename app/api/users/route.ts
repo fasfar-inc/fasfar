@@ -3,6 +3,7 @@ import { getServerSession } from "next-auth"
 import { authOptions } from "../auth/[...nextauth]/route"
 import { prisma } from "@/lib/prisma"
 import bcrypt from "bcryptjs"
+import { issueVerificationCode } from "@/lib/verification"
 
 // GET /api/users - Récupérer tous les utilisateurs (admin uniquement)
 export async function GET() {
@@ -89,7 +90,30 @@ export async function POST(request: Request) {
       },
     })
 
-    return NextResponse.json(user)
+    // Generate and email the 6-digit verification code. If sending fails the
+    // account still exists, so surface the error and let the user resend.
+    try {
+      await issueVerificationCode({ id: user.id, email: user.email })
+    } catch (emailError) {
+      console.error("Error sending verification code on signup:", emailError)
+      return NextResponse.json(
+        {
+          error:
+            "Account created but we couldn't send the verification email. Please try resending the code.",
+        },
+        { status: 502 }
+      )
+    }
+
+    // Never return sensitive fields (password hash, verification code).
+    return NextResponse.json({
+      id: user.id,
+      username: user.username,
+      email: user.email,
+      firstName: user.firstName,
+      lastName: user.lastName,
+      isVerified: user.isVerified,
+    })
   } catch (error) {
     console.error("Error creating user:", error)
     return NextResponse.json(
