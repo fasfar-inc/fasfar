@@ -70,6 +70,10 @@ model User {
   isActive      Boolean   @default(true)
   isVerified    Boolean   @default(false)
 
+  // Email verification (6-digit code, stored hashed)
+  verificationCode          String?
+  verificationCodeExpiresAt DateTime?
+
   // Relations
   products      Product[]
   reviewsReceived UserReview[] @relation("UserReviews")

@@ -2,7 +2,7 @@
 
 import type React from "react"
 
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import Link from "next/link"
 import { Eye, EyeOff, ShoppingBag } from 'lucide-react'
 import { signIn } from "next-auth/react"
@@ -25,6 +25,12 @@ export default function LoginPage() {
   const [errors, setErrors] = useState<Record<string, string>>({})
   const { login, isLoading, error: authError } = useAuth()
   const [socialLoading, setSocialLoading] = useState<string | null>(null)
+  const [justVerified, setJustVerified] = useState(false)
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search)
+    setJustVerified(params.get("verified") === "1")
+  }, [])
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value, type, checked } = e.target
@@ -104,6 +110,14 @@ export default function LoginPage() {
               <h1 className="text-2xl font-bold">Login</h1>
               <p className="text-gray-500 mt-1">Welcome on Fasfar</p>
             </div>
+
+            {justVerified && (
+              <div className="mb-4 p-3 bg-green-50 border border-green-200 rounded-md">
+                <p className="text-green-700 text-sm">
+                  Your email has been verified. You can now log in.
+                </p>
+              </div>
+            )}
 
             <form onSubmit={handleSubmit} className="space-y-4">
               <div className="space-y-2">
