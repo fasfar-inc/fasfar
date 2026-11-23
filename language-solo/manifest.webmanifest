@@ -1,6 +1,6 @@
 {
-  "name": "Solo Languages",
-  "short_name": "Solo",
+  "name": "Language Solo",
+  "short_name": "Language Solo",
   "description": "Learn a language on your own with the Fassa method.",
   "start_url": "./",
   "scope": "./",

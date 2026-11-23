@@ -1,4 +1,4 @@
-/* Solo — language app based on the English Solo / Fassa method. No build step, no account. */
+/* Language Solo — language app based on the English Solo / Fassa method. No build step, no account. */
 (function () {
   'use strict';
 
@@ -175,7 +175,7 @@
 
   function topbar() {
     var n = streakNow();
-    return '<header class="topbar"><div class="brand"><span class="mark" aria-hidden="true">S</span><span>Solo</span></div>' +
+    return '<header class="topbar"><div class="brand"><span class="mark" aria-hidden="true">LS</span><span>Language Solo</span></div>' +
       '<div class="top-stats"><span class="pill pill-flame' + (n ? ' on' : '') + '" title="' + esc(t('streak', { n: n })) + '">' + ICON.flame + '<b>' + n + '</b></span>' +
       '<span class="pill"><b>' + S.xp + '</b> XP</span>' +
       '<button class="pill pill-lang" data-act="tab" data-tab="settings" title="' + esc(t('learning', { lang: lname(S.target) })) + '">' + S.home.toUpperCase() + ' → ' + S.target.toUpperCase() + '</button></div></header>';
@@ -203,7 +203,7 @@
       body = '<h1 class="ob-title">' + esc(t('learn_q')) + '</h1>' + langGrid('target', V.target || null, V.home) +
         '<div class="row-btns"><button class="btn btn-ghost" data-act="ob-back">' + esc(t('back')) + '</button><button class="btn btn-primary" data-act="ob-finish"' + (V.target ? '' : ' disabled') + '>' + esc(t('lets_go')) + '</button></div>';
     }
-    return '<div class="onboard"><div class="ob-hero"><div class="brand brand-lg"><span class="mark" aria-hidden="true">S</span><span>Solo</span></div>' +
+    return '<div class="onboard"><div class="ob-hero"><div class="brand brand-lg"><span class="mark" aria-hidden="true">LS</span><span>Language Solo</span></div>' +
       '<p class="ob-tag">' + esc(t('tagline')) + '</p>' + dayStrip() + '</div><div class="ob-card">' + dots + body + '</div></div>';
   }
   function dayStrip() {

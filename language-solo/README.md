@@ -1,4 +1,4 @@
-# Solo Languages
+# Language Solo
 
 A language-learning web app built from the **English Solo** method by Abdoul Aziz (Fastouby).
 
